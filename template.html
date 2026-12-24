@@ -10,11 +10,14 @@ LAB_HERE
 <main id="guide"><aside><select id=chapter aria-label="Chapter"></select><details open id=drawer><summary>Browse & search concepts</summary><input type=search id=query placeholder="Search all 150 concepts" aria-label="Search all concepts"><nav></nav></details></aside>
 <article><small id=label></small><h1 aria-live=polite></h1>
 <section><div class=row><small>Worked example</small><button id=practice>Practice mode</button></div><div id=flow></div></section>
-<p id=explain></p><footer><button id=prev>← Back</button><button id=done>Mark reviewed</button><button id=next>Next →</button></footer>
+<p id=explain></p>
+<div class="row" style="margin:16px 0"><a id="lessonLink">Study this lesson ↗</a><a id="pythonLink">View Python example ↗</a></div>
+<footer><button id=prev>← Back</button><button id=done>Mark reviewed</button><button id=next>Next →</button></footer>
 <a href="https://www.instagram.com/reel/DhURBpsv2e-/">Roadmap by @datasciencebrain ↗</a></article></main>
 <script>
 MODEL_HERE
 const chapters=DATA_HERE
+const paths=PATHS_HERE
 const rows=chapters.flatMap(c=>c[1]), $=s=>document.querySelector(s)
 const mobile=matchMedia('(max-width:850px)')
 function adapt(){$('#drawer').open=!mobile.matches}
@@ -49,6 +52,9 @@ function render(){
  const c=Math.floor(index/15),[name,a,b,d,desc]=rows[index]
  $('#chapter').value=c
  $('#label').textContent=(index+1)+' / 150   ·   '+chapters[c][0]
+ const base='https://github.com/musaceylan/zero-to-agent/blob/main/'+paths[index]
+ $('#lessonLink').href=base+'/docs/en.md'
+ $('#pythonLink').href=base+'/code/main.py'
  $('h1').textContent=name
  $('#flow').replaceChildren()
  ;[a,b,hidden?'?':d].forEach((value,j)=>{

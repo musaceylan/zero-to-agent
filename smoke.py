@@ -34,6 +34,7 @@ with sync_playwright() as pw:
         assert 'Parallel fan-out' in page.inner_text('h1')
         assert page.evaluate("""()=>rows.every((r,i)=>{
           index=i;render();return document.querySelector('h1').textContent===r[0] &&
+          document.querySelector("#pythonLink").href.endsWith(paths[i]+"/code/main.py") &&
           document.documentElement.scrollWidth<=innerWidth})""")
         page.click('#practice')
         page.get_by_text('Reveal answer').click()

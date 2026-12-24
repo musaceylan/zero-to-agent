@@ -1,72 +1,74 @@
+<div align="center">
+
 # Zero to Agent
 
-**See it. Change it. Build it.**
+**Learn how AI agents work by tracing one support request from Python to production checks.**
 
-Three interactive labs and 150 short visual explanations for AI engineers.
+[Interactive labs](https://musaceylan.github.io/zero-to-agent/) · [First lesson](phases/01-python-backend/01-python/docs/en.md) · [Incident review project](projects/incident-review/) · [Contribute](CONTRIBUTING.md)
 
-![Parallel agents processing a fictional Bluetooth incident](preview.png)
+**10 phases · 150 visual lessons · 150 runnable Python exercises · 3 browser labs**
 
-## Try a support investigation
+[![Parallel agents investigating a fictional Bluetooth incident](preview.png)](https://musaceylan.github.io/zero-to-agent/)
 
-Open [index.html](index.html) locally in your browser after downloading the project. Use Play for an eight-second interval or step through each scene at your own pace.
+</div>
 
-| Lab | Try this | What to watch |
-| --- | --- | --- |
-| Sampling | Compare temperatures 0.2 and 2.0, then draw another word | Probability shifts across four possible continuations |
-| Retrieval | Move from one passage to two in the last scene | A ticket identifies the symptom. Only the release note identifies the fix. |
-| Agents | Toggle parallel workers, then simulate a timeout | The wait drops from ten seconds to five. Losing evidence blocks the answer. |
+## Start with a question
 
-These simulations use fictional data, fixed similarity scores and illustrative budgets. Sampling uses temperature-scaled probabilities. No live model or vehicle is involved.
+A Bluetooth connection drops after a software update. The best search result repeats the complaint. The second result explains the fix. What should the agent do if it sees only the first?
 
-## Development
-
-Edit lab.html for scenes, models.mjs for calculations and template.html for the lesson browser. Run from the project root with Python 3 and a recent Node.js version.
+Try the **Retrieval** lab in the [browser](https://musaceylan.github.io/zero-to-agent/). Advance to scene four and move the passage limit from one to two. Then reproduce the change in Python.
 
 ```sh
-python3 build.py
-node --test tests.mjs
-python3 -m pip install playwright
-python3 -m playwright install chromium
-python3 smoke.py
+git clone https://github.com/musaceylan/zero-to-agent.git
+cd zero-to-agent
+python3 projects/incident-review/review.py -k 1
+python3 projects/incident-review/review.py -k 2
 ```
 
-The optional CHROME environment variable selects a local Chromium executable. The app itself has no dependencies.
+The first run gets one of three decisions right. The second gets all three. [Inspect the scoring rule and test cases](projects/incident-review/). These results describe a tiny fictional dataset.
 
-## Next milestones
+## Choose a path
 
-1. Extend sampling with token splitting, an attention matrix and top-p controls.
-2. Replace fixed retrieval scores with a local corpus and computed search rankings.
-3. Add a replayable orchestration trace with worker inputs, retries and a cost comparison.
+| Goal | Start here | Finish by |
+| --- | --- | --- |
+| Learn Python for agents | [Phase 01](phases/01-python-backend/) | Making a repeated request safe |
+| Understand language models | [Phase 02](phases/02-llm-internals/) | Changing a probability distribution |
+| Build a retrieval workflow | [Phase 04](phases/04-context-memory-rag/) | [Testing missing evidence](projects/incident-review/) |
+| Coordinate agents | [Phase 05](phases/05-agent-loop/) | [Comparing worker strategies](phases/08-multi-agent/) |
+| Review an agent before release | [Phase 09](phases/09-mcp/) | [Checking failure cases](phases/10-evals-and-guardrails/) |
 
-The lesson format draws inspiration from [AI Atlas](https://aiatlas.codefirsttech.ai/). Development references include [Ponytail](https://github.com/DietrichGebert/ponytail) and [Superpowers](https://github.com/obra/superpowers).
+## Curriculum
 
-## Concept guide
+Each phase links to 15 lessons. Pick a lesson, predict the result, run its example, then change one input. The visual guide includes search, practice mode and local progress tracking.
 
-Explore 150 AI engineering topics in ten chapters. Open **index.html** in a browser. No installation, API key or network connection is needed. Use a fragment such as #41 for retry stacking. Practice mode hides the outcome and explanation. Reviewed items are stored locally when browser storage is available.
+| Phase | Lessons | What you will practice |
+| --- | --- | --- |
+| 01 | [Python & backend](phases/01-python-backend/) | Validate a ticket and handle duplicate requests |
+| 02 | [How language models work](phases/02-llm-internals/) | Calculate how model scores become probabilities |
+| 03 | [LLM APIs & tool calling](phases/03-tool-calling/) | Handle tool requests and bound API costs |
+| 04 | [Context, memory & RAG](phases/04-context-memory-rag/) | Find the passage that supports an answer |
+| 05 | [The agent loop](phases/05-agent-loop/) | Stop a loop when evidence runs out |
+| 06 | [LangGraph](phases/06-langgraph/) | Model state changes and replay safely |
+| 07 | [Agentic patterns](phases/07-agentic-patterns/) | Schedule tasks and enforce review gates |
+| 08 | [Multi-agent systems](phases/08-multi-agent/) | Delegate work and reconcile evidence |
+| 09 | [Model Context Protocol](phases/09-mcp/) | Separate capabilities from permissions |
+| 10 | [Evals, tracing & guardrails](phases/10-evals-and-guardrails/) | Measure failures and enforce boundaries |
 
-## Example • Retry stacking
+## Run and verify
 
-```mermaid
-flowchart TD
-  R[Request] --> A[Attempt 1]
-  R --> B[Attempt 2]
-  R --> C[Attempt 3]
-  A --> D[Up to 3 calls]
-  B --> E[Up to 3 calls]
-  C --> F[Up to 3 calls]
-  D --> G[Up to 9 total]
-  E --> G
-  F --> G
+Python 3.10+ is enough for the course examples and project. The framework lessons use small offline models of the underlying mechanisms. They do not connect to hosted models, real vehicles or external tools. The HTML guide also runs offline by opening index.html.
+
+```sh
+python3 phases/01-python-backend/01-python/code/main.py
+python3 scripts/check.py
+python3 -B projects/incident-review/test_review.py
 ```
 
-Each outer attempt can trigger three inner calls. A shared retry budget prevents unexpected traffic.
+Each lesson directory contains a guide in `docs/en.md` and a standalone program in `code/main.py`. See [the contributor guide](CONTRIBUTING.md) for browser checks and build instructions.
 
-## Editing
+## Credits and further reading
 
-Edit topics.txt using one line per example with five pipe-separated fields. The fields are title, start, step, outcome and explanation. A leading # starts a chapter. Edit template.html for layout or behavior. Run `python3 build.py` from this directory and commit the resulting index.html. The builder checks chapter and field counts. Publish index.html on any static host.
-
-## Scope and sources
-
+[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) inspired the phase layout and code-first learning paths. [AI Atlas](https://aiatlas.codefirsttech.ai/) inspired the interactive scenes.
 The sequence follows [the Instagram roadmap by @datasciencebrain](https://www.instagram.com/reel/DhURBpsv2e-/). Titles are adapted and examples are original. Idempotency appears twice for HTTP retries and graph replay. Diagrams are conceptual examples. Numbers are illustrative.
 
 - [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
