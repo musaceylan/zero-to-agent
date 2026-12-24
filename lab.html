@@ -1,0 +1,150 @@
+<style>
+#lab{margin-bottom:42px;--mint:#84efcb;--blue:#9bbfff}
+#lab h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.055em;margin:8px 0 18px}
+#lab .tabs{display:flex;gap:6px;margin:0 0 14px}
+#lab button{font-size:14px;font-weight:600}
+#lab button[aria-pressed=true]{background:#143749;color:white}
+#lab .stage{background:radial-gradient(#273949 1px,transparent 1px) 0 0/18px 18px,#0c1928;color:#f6fbff;border-radius:20px;overflow:hidden}
+#lab .screen{display:grid;grid-template-columns:1.6fr 1fr}
+#lab .visual{padding:30px;min-width:0}
+#lab .note{padding:28px;background:#17293be8;display:flex;flex-direction:column;gap:14px}
+#lab .note small,#lab .visual small{color:var(--mint)}
+#lab h3{margin:0;font-size:25px;line-height:1.18;letter-spacing:-.03em}
+#lab .copy{line-height:1.52;color:#cfdde8;font-size:16px}
+#lab .controls{margin-top:auto;border-top:1px solid #385163;padding-top:15px}
+#lab input[type=range]{accent-color:var(--mint);display:block;padding:0;margin:13px 0}
+#lab input[type=checkbox]{width:auto;accent-color:var(--mint);margin:8px 5px 8px 0}
+#lab .player{padding:14px 24px;border-top:1px solid #344459;background:#101f2e}
+#lab .player button{background:#20384c;border-color:#395569;color:white}
+#lab #play{color:#082a29;background:var(--mint);min-width:83px}
+#lab .meter{display:flex;gap:5px;flex:1;min-width:85px}
+#lab .meter button{flex:1;border:0;padding:0;height:22px;background:linear-gradient(#3a5468,#3a5468) center/100% 5px no-repeat}
+#lab .meter .lit{background-image:linear-gradient(var(--mint),var(--mint))}
+#lab .lane{display:grid;grid-template-columns:109px 1fr 56px;align-items:center;gap:10px;margin:19px 0;font-size:14px}
+#lab .track{background:#293e52;border-radius:5px;height:24px;position:relative}
+#lab .fill{height:100%;background:var(--blue);border-radius:5px;position:relative;animation:grow .55s ease-out;transform-origin:left}
+#lab .fill.hot{background:var(--mint)}
+#lab .fill.bad{background:#ff927f}
+#lab .stat{color:var(--mint);font:600 15px monospace}
+#lab .doc{padding:10px 14px;margin:10px 0;border:1px solid #425568;background:#172a3e;border-radius:10px;font-size:14px}
+#lab .chosen{border-color:var(--mint);background:#11373b}
+#lab .caption{margin:20px 0;font-size:19px;font-weight:600}
+#lab .metric{border-top:1px solid #35495e;padding-top:14px;color:var(--blue);font:14px monospace}
+#lab .controls a{color:var(--mint);display:block;margin-top:14px}
+#guide{scroll-margin:20px}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){#lab .fill{animation:none}}
+@media(max-width:800px){#lab .screen{grid-template-columns:1fr}#lab .visual,#lab .note{padding:18px}#lab .lane{grid-template-columns:84px 1fr 48px;gap:6px;font-size:12px}#lab .player{padding:12px;gap:6px}#lab button{font-size:13px;padding:9px}#lab .caption{font-size:16px;margin:12px 0}#lab .meter{order:4;flex-basis:100%}#lab .note{gap:9px}#lab .tabs button{flex:1}}
+</style>
+<div id="lab">
+<div class="row"><small>Interactive labs / 01–03</small><a href="#guide" id="jump">Browse 150 concepts ↓</a></div>
+<h2>Inside an AI support agent</h2>
+<div class="tabs"><button>01 · Sampling</button><button>02 · Retrieval</button><button>03 · Agents</button></div>
+<div class="stage">
+<div class="screen">
+<div class="visual"><small id="kind"></small><div id="chart"></div></div>
+<div class="note"><small id="scene"></small><div aria-live="polite"><h3 id="headline"></h3><div class="copy" id="narrative"></div></div><div class="controls" id="tuning"></div></div>
+</div>
+<div class="player row"><button id="play">Play</button><button id="backScene">Back</button><div class="meter"></div><button id="advance">Next</button><button id="resetLab">Reset</button></div>
+</div></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const get=id=>document.getElementById(id)
+ const lessons=[
+  ['Next token · sample data',26,[
+   ['A sentence in progress','A driver reports a Bluetooth issue. The model has to continue a sentence one token at a time. These four candidates form a tiny example vocabulary.'],
+   ['Adjust the scores','The slider changes temperature T. We divide each log probability by T. At lower temperatures, differences between scores grow.'],
+   ['Turn scores into chances','Softmax converts the adjusted scores into probabilities that sum to one. Try 2.0 and watch the less likely words gain ground.'],
+   ['Sample a word','The sampler draws from the distribution. Try another draw. A likely continuation can still be wrong about the car. Next, look up the release notes.']]],
+  ['RAG · synthetic documents',60,[
+   ['Look for evidence','A driver wants a fix. The model needs a reliable source that names the affected version and the release that fixed it.'],
+   ['Rank the passages','The scores here are illustrative similarities. A ticket describing the symptom ranks first because it shares the wording of the question.'],
+   ['Set the retrieval limit','Top-k determines how many passages reach the model. Try k = 1. The best match describes the problem but omits the solution.'],
+   ['Check the answer','Change k and inspect the verdict. A second passage supplies a fix. The third uses more context without adding evidence for this question.']]],
+  ['Execution trace · simulated',113,[
+   ['Split the investigation','Three workers independently inspect ticket history, release notes and diagnostics. A final review takes one second after the last worker finishes.'],
+   ['Follow the critical path','Switch between sequential and parallel execution. Parallel work waits for the slowest branch. This example assumes enough capacity to start every worker immediately.'],
+   ['Lose a source','Turn on the timeout. The release worker exhausts its four-second budget. The other branches finish, but neither can establish which release fixed the issue.'],
+   ['Verify before answering','The reviewer checks that all required evidence arrived. Equal token budgets here isolate the effect of scheduling. Real retries or extra handoffs can change costs.']]]
+ ]
+ let lab=0,step=0,timer,t=1,k=2,parallel=true,fail=false,draw=Math.random()
+ const tabs=[...document.querySelectorAll('#lab .tabs button')]
+ function stop(){clearInterval(timer);timer=null;get('play').textContent='Play'}
+ function lane(label,left,width,text,cls){
+  return '<div class="lane"><span>'+label+'</span><div class="track"><div class="fill '+cls+'" style="left:'+left+'%;width:'+width+'%"></div></div><span>'+text+'</span></div>'
+ }
+ function chart(animate=true){
+  let title,body,metric
+  if(lab===0){
+   const words=['drops','fails','works','restarts'],p=distribution(t)
+   let total=0
+   const winner=p.findIndex(x=>(total+=x)>draw)
+   title='“After the update, Bluetooth …”'
+   body=words.map((w,i)=>lane(w,0,p[i]*100,(p[i]*100).toFixed(1)+'%',i===(step===3?winner:0)?'hot':'')).join('')
+   metric=step===3?'Sampled → '+words[winner]:'Temperature '+t.toFixed(1)+' · '+(step===1?'score = log(p) / T':'4 candidate tokens')
+  }else if(lab===1){
+   const r=retrieve(k)
+   title='“Bluetooth drops after 4.2. Which release fixes it?”'
+   body=r.docs.map(([name,txt,s],i)=>'<div class="doc '+(step>=2&&i<k?'chosen':'')+'"><div class="row"><b>'+name+'</b><span class="stat">'+(step?s:'')+'</span></div>'+txt+'</div>').join('')
+   metric=step<2?'3 passages available':step===2?k+' selected for context':r.supported?'Fix → 4.3 · Source: Release 4.3':'Abstain → Missing release evidence'
+  }else{
+   const s=schedule(parallel,fail)
+   title='Investigate the Bluetooth regression'
+   body=s.jobs.map(j=>lane(j.name,j.start*10,j.duration*10,j.failed?'timeout':j.duration+' s',j.failed?'bad':'')).join('')+lane('Review',(s.seconds-1)*10,10,'1 s','hot')
+   metric=s.seconds+' s overall · '+s.tokens+' tokens · '+(s.complete?'Ready to answer':'Hold for evidence')
+  }
+  get('chart').innerHTML='<div class="caption">'+title+'</div>'+body+'<div class="metric">'+metric+'</div>'
+  if(!animate)get("chart").querySelectorAll(".fill").forEach(el=>el.style.animation="none")
+ }
+ function render(){
+  const [kind,topic,scenes]=lessons[lab]
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',lab===i))
+  get('kind').textContent=kind
+  get('scene').textContent='Scene 0'+(step+1)+' / 04'
+  get('headline').textContent=scenes[step][0]
+  get('narrative').textContent=scenes[step][1]
+  get('backScene').disabled=step===0
+  get('advance').textContent=step===3?(lab===2?'Restart':'Next lab'):'Next'
+  const meter=document.querySelector('#lab .meter')
+  meter.replaceChildren()
+  scenes.forEach(([name],i)=>{
+   const btn=document.createElement('button')
+   btn.setAttribute('aria-label',name)
+   if(i<=step)btn.className='lit'
+   btn.onclick=()=>{stop();step=i;render()}
+   meter.append(btn)
+  })
+  get('tuning').innerHTML=(lab===2?'<label><input type=checkbox id=parallel> Parallel workers</label><br><label><input type=checkbox id=fail> Release timeout</label>':
+  '<label>'+(lab?'Passages · k':'Temperature')+' <output id=value></output><input type=range id=slider '+(lab?'min=1 max=3 step=1':'min=.2 max=2 step=.1')+'></label>'+(lab===0&&step===3?'<button id=sample>Draw again</button>':''))+'<a id=related href="#'+topic+'">Read related concept →</a>'
+  get('related').onclick=e=>{e.preventDefault();stop();go(topic-1);get('guide').scrollIntoView()}
+  if(lab===2){
+   get('parallel').checked=parallel;get('fail').checked=fail
+   get('parallel').onchange=()=>{parallel=!parallel;chart(false)}
+   get('fail').onchange=()=>{fail=!fail;chart(false)}
+  }else{
+   get('slider').value=lab?k:t
+   get('value').value=lab?k:t.toFixed(1)
+   get('slider').oninput=e=>{
+    if(lab)k=+e.target.value;else t=+e.target.value
+    get('value').value=lab?k:t.toFixed(1);chart()
+   }
+   if(get('sample'))get('sample').onclick=()=>{draw=Math.random();chart(false)}
+  }
+  chart()
+ }
+ function select(i){stop();lab=i;step=0;render()}
+ tabs.forEach((tab,i)=>tab.onclick=()=>select(i))
+ get('jump').onclick=e=>{e.preventDefault();stop();get('guide').scrollIntoView()}
+ get('resetLab').onclick=()=>{t=1;k=2;parallel=true;fail=false;select(lab)}
+ get('backScene').onclick=()=>{stop();step--;render()}
+ get('advance').onclick=()=>{stop();if(step===3)select((lab+1)%3);else{step++;render()}}
+ get('play').onclick=()=>{
+  if(timer)return stop()
+  if(step===3){step=0;render()}
+  get('play').textContent='Pause'
+  timer=setInterval(()=>{step++;render();if(step===3)stop()},8000)
+ }
+ render()
+ if(/^#\d+$/.test(location.hash))get('guide').scrollIntoView()
+})
+</script>
