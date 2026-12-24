@@ -1,0 +1,83 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Agent Atlas • 150 concepts</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:0 4%;background:#f6f6ef;color:#152837;font:16px system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:25px 0;border-bottom:1px solid #ccd2ca;margin-bottom:28px}strong{font-size:24px;letter-spacing:-1px}strong:before{content:'◈';color:#008369;margin-right:10px}small,output{font: bold 12px monospace;letter-spacing:1px;text-transform:uppercase}main{display:grid;grid-template-columns:265px 1fr;gap:4%}button,select,input{font:inherit;color:inherit;padding:11px;border-radius:9px;border:1px solid #cbd3cd;background:white;cursor:pointer}select,input{width:100%;font-size:15px;margin-bottom:9px}input{cursor:text}button:hover{border-color:#008369}nav{max-height:60vh;overflow:auto}nav button{display:block;width:100%;text-align:left;font-size:14px;background:none;border-color:transparent}nav button[aria-current=true],#next{background:#153343;color:white}nav button span{font:12px monospace;margin-right:9px;color:#73968d}article,aside{min-width:0}h1{font-size:clamp(32px,4vw,54px);line-height:1.06;letter-spacing:-.05em;margin:18px 0 26px}section{border-radius:20px;padding:26px;background:radial-gradient(#294352 1px,transparent 1px) 0 0/17px 17px,#102431;color:#d8e5e6}#flow{display:flex;align-items:center;padding:44px 0;gap:8px}#flow div{flex:1;min-width:0;overflow-wrap:anywhere;display:grid;align-content:center;text-align:center;border:1px solid #567387;background:#193646;padding:16px 8px;min-height:126px;border-radius:13px;font-weight:600}#flow small{display:block;margin-bottom:12px;color:#b9cedb}#flow div:nth-child(3){background:#facb78;color:#342915}#flow div:last-child{background:#8be1c1;color:#113930}#flow div:not(:first-child) small{color:inherit}i{font:26px monospace;color:#8be1c1}section button{background:#193646;border-color:#567387;font-size:14px}p{font-size:clamp(18px,2vw,22px);line-height:1.55;min-height:95px}footer{border-top:1px solid #ccd2ca;padding:20px 0}button:disabled{opacity:.45;cursor:default}#done[aria-pressed=true]{background:#8be1c1}summary{display:none}a{color:#416657;font-size:13px}progress{accent-color:#008369;width:105px}
+@media(max-width:850px){main{display:block}summary{display:block;cursor:pointer;padding:10px 0;color:#006953}aside{margin-bottom:20px}header{margin-bottom:15px;padding:16px 0}progress{display:none}}
+@media(max-width:600px){#flow{flex-direction:column;gap:3px;padding:19px 0 2px}#flow div{min-height:68px;width:100%;padding:12px}#flow small{margin-bottom:4px}i{transform:rotate(90deg);font-size:19px}section{padding:15px}footer button{font-size:14px;padding:10px}h1{margin:12px 0 18px}}
+</style>
+<header><strong>Agent Atlas</strong><div class=row><output id=count></output><progress id=bar max=150></progress></div></header>
+<main><aside><select id=chapter aria-label="Chapter"></select><details open id=drawer><summary>Browse & search concepts</summary><input type=search id=query placeholder="Search all 150 concepts" aria-label="Search all concepts"><nav></nav></details></aside>
+<article><small id=label></small><h1 aria-live=polite></h1>
+<section><div class=row><small>Worked example</small><button id=practice>Practice mode</button></div><div id=flow></div></section>
+<p id=explain></p><footer><button id=prev>← Back</button><button id=done>Mark reviewed</button><button id=next>Next →</button></footer>
+<a href="https://www.instagram.com/reel/DhURBpsv2e-/">Roadmap by @datasciencebrain ↗</a></article></main>
+<script>
+const chapters=DATA_HERE
+const rows=chapters.flatMap(c=>c[1]), $=s=>document.querySelector(s)
+const mobile=matchMedia('(max-width:850px)')
+function adapt(){$('#drawer').open=!mobile.matches}
+mobile.onchange=adapt
+adapt()
+let reviewed=new Set(), index=0, quiz=false, hidden=false
+try{reviewed=new Set(JSON.parse(localStorage.agentAtlasV1||'[]'))}catch{}
+chapters.forEach(([name],i)=>$('#chapter').add(new Option(String(i+1).padStart(2,'0')+'  '+name,i)))
+function list(){
+ const nav=$('nav'), q=$('#query').value.trim().toLowerCase()
+ nav.replaceChildren()
+ rows.forEach(([title,...rest],i)=>{
+  if(q?![title,...rest].join(' ').toLowerCase().includes(q):Math.floor(i/15)!==Math.floor(index/15))return
+  const b=document.createElement('button'), n=document.createElement('span')
+  n.textContent=reviewed.has(i)?'✓':String(i+1).padStart(3,'0')
+  b.append(n,title)
+  b.setAttribute('aria-current',i===index)
+  b.onclick=()=>{go(i);adapt()}
+  nav.append(b)
+ })
+ if(!nav.children.length)nav.textContent='No matches. Try a shorter phrase.'
+ const active=nav.querySelector('[aria-current=true]')
+ if(active&&nav.offsetHeight)nav.scrollTop=active.getBoundingClientRect().top-nav.getBoundingClientRect().top+nav.scrollTop-nav.clientHeight/2
+}
+function go(i){
+ index=Math.max(0,Math.min(149,i))
+ location.hash=index+1
+ hidden=quiz
+ render()
+}
+function render(){
+ const c=Math.floor(index/15),[name,a,b,d,desc]=rows[index]
+ $('#chapter').value=c
+ $('#label').textContent=(index+1)+' / 150   ·   '+chapters[c][0]
+ $('h1').textContent=name
+ $('#flow').replaceChildren()
+ ;[a,b,hidden?'?':d].forEach((value,j)=>{
+  const node=document.createElement('div'), tag=document.createElement('small')
+  tag.textContent=['Start','Step','Outcome'][j]
+  node.append(tag,value)
+  if(j){const arrow=document.createElement('i');arrow.textContent='→';$('#flow').append(arrow)}
+  $('#flow').append(node)
+ })
+ $('#practice').textContent=quiz?'Exit practice':'Practice mode'
+ $('#explain').textContent=hidden?'Predict the outcome. ':desc
+ if(hidden){const reveal=document.createElement('button');reveal.textContent='Reveal answer';reveal.onclick=()=>{hidden=false;render()};$('#explain').append(reveal)}
+ $('#count').textContent=reviewed.size+' / 150 reviewed'
+ $('#bar').value=reviewed.size
+ $('#done').textContent=reviewed.has(index)?'✓ Reviewed':'Mark reviewed'
+ $('#done').setAttribute('aria-pressed',reviewed.has(index))
+ $('#prev').disabled=!index
+ $('#next').disabled=index===149
+ list()
+}
+$('#practice').onclick=()=>{quiz=!quiz;hidden=quiz;render()}
+$('#done').onclick=()=>{
+ reviewed.has(index)?reviewed.delete(index):reviewed.add(index)
+ try{localStorage.agentAtlasV1=JSON.stringify([...reviewed])}catch{}
+ render()
+}
+$('#chapter').onchange=e=>{$('#query').value='';go(15*Number(e.target.value));adapt()}
+$('#query').oninput=list
+$('#prev').onclick=()=>go(index-1)
+$('#next').onclick=()=>go(index+1)
+function route(){const n=Number(location.hash.slice(1));index=Number.isInteger(n)&&n>=1&&n<=150?n-1:0;hidden=quiz;render()}
+onhashchange=route
+route()
+</script></html>

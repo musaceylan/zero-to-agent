@@ -1,0 +1,160 @@
+#Python & backend
+Python|3 tickets|filter by priority|1 urgent|A Python list comprehension can keep only tickets whose priority equals urgent.
+uv & virtual environments|Two projects|uv venv in each|Separate packages|Each environment can install its own version of a library without changing the other project.
+async / await|Slow lookup|await response|Other work runs|Awaiting network I/O lets the event loop run another ready task during the wait.
+Pydantic|id = "42"|Parse integer|id = 42|A typed model can convert compatible strings to integers. Strict mode can reject that conversion.
+SQL|Tickets table|COUNT open rows|12 open|A WHERE clause filters rows before COUNT aggregates them.
+PostgreSQL|Ticket + audit log|One transaction|Both or neither|Commit related writes together so a failure can roll back the entire change.
+REST APIs & JSON|GET /tickets/7|Read resource|JSON object|The URL identifies a ticket. JSON represents its fields in the response body.
+FastAPI|GET /items/7|Typed route|Handler gets 7|FastAPI matches the path and validates the parameter against its declared type.
+SSE streaming|Open connection|Server sends events|Live status|Server-sent events let a browser receive successive updates over one HTTP response.
+Git & GitHub|Local edits|Commit and push|Shared revision|Git records a snapshot locally. Pushing sends commits to a remote repository such as GitHub.
+Docker|Code + runtime|Build image|Run container|An image packages dependencies. Each container runs an instance of that image.
+Linux & terminal|service.log|grep ERROR|Matching lines|A shell lets you combine small programs to inspect a running service.
+Row-level security|Tenant A reads|Database policy|A’s rows|A row policy can restrict which records a nonprivileged database role may access.
+Auth, quotas & rate limits|API request|Check caller and usage|Accept or limit|Authentication establishes identity. A quota caps total use while a rate limit controls bursts.
+Idempotency keys|Two POSTs|Same operation key|One ticket|A service can record a key and its result atomically so a retry returns the existing ticket.
+#How language models work
+Next-token prediction|The sky is|Score next tokens|blue · 62%|A language model assigns probabilities to continuations. The example probability is illustrative.
+Tokenization|unhelpful|Split into pieces|un · help · ful|A tokenizer maps text fragments to IDs. The precise split depends on its vocabulary.
+Indic token cost|नमस्ते|Count token IDs|Budget by model|Tokenizers can divide Indic scripts differently. Measure representative prompts before estimating cost.
+Embeddings|“Cannot sign in”|Encode meaning|[.2, .8, …]|A learned vector lets you search for related phrases such as “login failure”.
+Cosine similarity|[1,0] and [2,0]|Compare directions|1.0|The dot product divided by both lengths gives one for vectors pointing the same way.
+Bi- vs cross-encoders|1,000 documents|Separate vectors|Jointly score top 10|A bi-encoder enables precomputed search. A cross-encoder reads each shortlisted pair together.
+Self-attention|“it” in a sentence|Weight earlier tokens|Contextual vector|A query scores available keys and uses the resulting weights to combine value vectors.
+Transformer|Token vectors|Attention + feedforward|Updated vectors|Stacked layers mix information across positions and then transform each position individually.
+KV cache|Existing prefix|Reuse keys and values|Compute new token|During decoding, saved attention tensors reduce repeated computation at the cost of memory.
+Mixture of experts|One token|Router selects 2 of 8|Combine outputs|A sparse layer activates a subset of specialist networks for each token.
+Temperature|Scores 2 and 1|Divide by T = 0.5|Scores 4 and 2|Lower positive temperature widens score differences before softmax, favoring likely tokens.
+Top-p & top-k|.6 · .3 · .1|p = .8 or k = 2|Keep .6 and .3|Top-p accumulates probability mass. Top-k keeps a fixed count. Here they agree.
+SFT, RLHF & DPO|Example answers|Supervised tuning|Preference tuning|SFT imitates demonstrations. RLHF can optimize a learned reward, while DPO learns directly from preferred pairs.
+Hallucination|No source date|Model guesses|“June 4”|A plausible detail may lack evidence. Check the original record before relying on a date.
+Precision & recall|5 hits, 4 correct|8 relevant in total|80% P · 50% R|Precision measures correct hits out of returned items. Recall measures how many relevant items were found.
+#LLM APIs & tool calling
+OpenAI SDK|App prompt|SDK request|Response object|The client library handles request formatting and exposes model output to application code.
+Claude SDK|User message|Messages request|Content blocks|Inspect each returned block because a response may include text or a tool request.
+Streaming responses|One generation|Read deltas|Growing answer|Append partial text as it arrives and wait for completion before treating the answer as final.
+Structured output|Ticket text|Constrain format|Typed fields|A schema controls the shape of an answer. The values still need factual checks.
+Pydantic validation|priority = 9|Require 1 to 5|Validation error|Reject invalid model output before passing it to a downstream service.
+Tool calling|“Find ticket 7”|Propose lookup(7)|App executes|The model proposes arguments. The application decides whether to authorize and run the function.
+Tool schemas|lookup_ticket|Require integer ID|Valid call shape|A schema describes accepted arguments so callers know which fields to supply.
+Tool-calling loop|Model requests ID 7|Return tool result|Model answers|Send the lookup result back with the matching call ID so the model can finish or request another step.
+One tool, two providers|Two API formats|Normalize arguments|One handler|Adapters translate provider-specific calls into the same internal function and translate results back.
+Retries & backoff|Temporary overload|Wait 1s, 2s, 4s|Retry or stop|Space out safe retries, add random jitter and respect the server’s retry guidance.
+Retry stacking|3 outer attempts|3 inner attempts|Up to 9 calls|Nested retry policies multiply traffic. Coordinate them under one attempt budget.
+Token cost math|1k in + 500 out|$2 and $6 per M|$0.005|At these sample rates, input costs $0.002 and output costs $0.003.
+Prompt caching|Repeated prefix|Reuse computation|Less prefix work|An eligible exact prefix can be reused while the new question still needs processing.
+LiteLLM fallbacks|Primary unavailable|Apply routing policy|Backup model|A proxy can switch to an allowed alternative. Check its capabilities and data permissions first.
+Ollama local models|Local application|Ollama runtime|Local generation|A downloaded model can run on your machine. Memory capacity limits which models fit.
+#Context, memory & RAG
+Few-shot prompts|Two labeled tickets|Add new ticket|Predicted label|Examples in the prompt demonstrate the desired task and answer format without updating weights.
+Context engineering|History + documents|Select useful evidence|Focused prompt|Choose what the model sees for this decision, including instructions, facts and tool results.
+Token budgeting|8k window|Reserve 2k output|6k for inputs|Count instructions and tool definitions alongside user text when allocating space.
+Lost in the middle|Long document|Move key fact|Compare accuracy|Some models miss evidence buried in long inputs. Test the same fact at different positions.
+Ordering for cache hits|Stable instructions|Append variable text|Shared prefix|Place reusable content first when caching depends on matching the beginning of a request.
+Context failure modes|Old and new policy|Check effective date|Keep current rule|Stale or contradictory evidence can mislead the model even when retrieval finds the right topic.
+Memory types|Current exchange|Save preference|Future sessions|Working context serves the current task. Durable memory can preserve approved preferences across tasks.
+History compression|40 turns|Summarize decisions|Short handoff|Keep constraints, unresolved questions and source references so compression preserves critical details.
+Persisted chat turns|Message arrives|Store by thread|Reload dialogue|Saving ordered messages lets an authorized user resume a conversation later.
+Memory write gates|“Today only”|Check lasting value|Skip storage|A write policy filters temporary or sensitive details before they become durable memory.
+Chunking|Long manual|Split by headings|Searchable sections|Keep enough surrounding text to interpret each passage and retain its source location.
+pgvector search|Query vector|Rank by distance|Nearest passages|PostgreSQL with pgvector can store embeddings and retrieve neighbors under a chosen distance metric.
+Hybrid search & RRF|Keyword + vector lists|Sum 1/(k + rank)|Fused ranking|Reciprocal rank fusion rewards items near the top of multiple lists without comparing raw scores.
+Reranking|20 retrieved chunks|Score query pairs|Best 3 chunks|A second model examines the shortlist more closely before evidence enters the prompt.
+Grounding & refusal|Refund question|No policy found|Ask for policy|Retrieval-augmented generation uses retrieved evidence. Abstain when that evidence cannot support an answer.
+#The agent loop
+Agent vs workflow|New ticket|Fixed or chosen steps|Route to support|A workflow follows predefined transitions. An agent can choose its next action from the evidence.
+Agent loop|Observe result|Choose action|Observe again|Each action changes what the agent knows. Repeat until the goal is met or a limit intervenes.
+Building a minimal loop|Call model|Run requested tool|Append result ↺|Keep a message list, stop on a final response and cap the number of iterations.
+Tool design|Need status|read_status(7)|Open|A narrow function with explicit inputs and predictable results reduces ambiguity.
+Dynamic tool loading|Billing intent|Select billing tools|Smaller tool list|Expose relevant capabilities for this turn and enforce permissions again at execution.
+Parallel tool calls|Two independent reads|Run together|Both results|Independent lookups can overlap. A dependent lookup must wait for its input.
+Tool errors as values|Lookup fails|Return error code|Choose recovery|A structured error lets the agent distinguish a missing item from temporary downtime.
+Step & cost limits|10 steps or $1|Spend reaches $1|Stop at step 6|Check both limits before starting more work and reserve room for the next call.
+Repeated calls|A → A → A|Compare arguments|Break cycle|Repeated identical calls with unchanged results suggest the agent is stuck.
+Silent failures|HTTP success|Inspect result body|Write failed|A successful transport status can carry a business error. Verify the intended change.
+Wandering without progress|Search A, B, C|No new evidence|Reassess goal|Different actions can still lead nowhere. Measure whether any task requirement moved forward.
+Compounding errors|3 dependent steps|.9 × .9 × .9|72.9% all correct|If each step succeeds 90% of the time given prior success, the complete chain succeeds less often.
+Stall detection|3 unchanged checks|Threshold reached|Ask for help|Track a meaningful signal such as verified subtasks and intervene after a bounded plateau.
+Completion checks|“Ticket closed”|Read back status|Still open|Compare the actual state to the requested outcome before declaring success.
+Step logging|Tool invoked|Record time and status|Run timeline|A redacted event per action helps locate the first failure without retaining private payloads.
+#LangGraph
+LangGraph basics|START|Triage → respond|END|A compiled graph runs functions connected by transitions over shared state.
+Graph state|ticket = 7|Add status|7 · open|State is the structured information that later nodes can read and update.
+Nodes & edges|Read ticket|Follow edge|Draft reply|Nodes perform work. Edges specify which work comes next.
+Conditional edges|Priority check|Urgent or routine?|Page or queue|A routing function selects an outgoing path using current state.
+ToolNode|Tool calls|Dispatch functions|Tool messages|LangGraph’s ToolNode runs registered tools and packages their results for the model.
+Controls node|Proposed write|Check policy|Allow or pause|A custom node can enforce budget and permission rules before a tool runs.
+Verification node|Draft response|Check citations|Finish or revise|A custom verification step routes unsupported answers back for more evidence.
+Postgres checkpointer|Thread state|Persist snapshot|Durable checkpoint|A database-backed checkpointer keeps graph state available across process restarts.
+Checkpoint & resume|Run interrupted|Load thread|Continue work|Resume from a saved point. Some code can execute again, so protect external writes.
+Human in the loop|Proposed change|Interrupt for review|Apply decision|An interrupt pauses a persisted run until a person supplies a decision.
+Resume authorization|Resume request|Check thread access|Allow owner|A thread identifier locates state. The application must separately check who can resume it.
+Idempotency on resume|Node replays|Reuse write key|No duplicate send|Persist a stable operation ID before sending and use a destination that deduplicates by that ID.
+Trace streaming|Nodes execute|Emit updates|Live timeline|Stream selected graph events to show progress without exposing sensitive state.
+Recursion limits|Cycle repeats|Step limit hit|Controlled failure|A graph step cap bounds runaway execution. Handle the limit and inspect the missing stop condition.
+30-run reliability test|Same task × 30|27 verified successes|90% observed|Repeat under recorded conditions and inspect the three failures. A small sample leaves uncertainty.
+#Agentic patterns
+Autonomy levels|Draft suggestion|Request approval|Execute if allowed|Set the level of independence according to the consequences of each action.
+Per-action approval|Send to Ana|Recipient changes|Ask again|Bind approval to the exact action and arguments so a changed recipient invalidates it.
+Gates|Draft ready|Tests pass?|Release or hold|A gate blocks progress until a required condition is satisfied.
+Routers|“Invoice missing”|Classify intent|Billing path|Dispatch a task to a suitable handler and give uncertain cases a fallback.
+Voting|A · B · A|Count choices|A wins 2–1|Multiple attempts can outvote a single mistake, though shared biases can still dominate.
+Plans as data|Goal|List steps and IDs|Editable plan|Structured steps with dependencies can be inspected, reordered and validated before execution.
+Plan validation|A needs B|B needs A|Reject cycle|Check that dependencies exist and the plan can actually start.
+DAG execution|Fetch A + B|Wait for both|Join at C|A directed acyclic graph allows independent tasks to run together while preserving prerequisites.
+Replanning|Source missing|Revise remaining steps|Use archive|Change the route when new evidence breaks an assumption and preserve verified work.
+Replan budgets|Two revisions used|Third requested|Escalate|Bound the planning process itself so rewriting a plan cannot consume the whole run.
+Reflection|First draft|Check against goal|Add missing detail|A self-review can catch omissions. External evidence remains necessary for factual claims.
+Evaluator–optimizer|Candidate|Score and critique|Revise ↺|Separate generation and evaluation, then iterate until a criterion or attempt limit is reached.
+Long-running agents|Large task|Save milestones|Resume tomorrow|Divide work into restartable units and verify each milestone before moving on.
+Progress files|Completed work|Write next step|New session resumes|A durable file can record decisions, checks and open issues across context resets.
+pass^k reliability|90% per trial|All 3 must pass|72.9%|For independent trials with constant success probability, pass^3 is 0.9 cubed. One success alone is insufficient.
+#Multi-agent systems
+When to split agents|Research and review|Separate duties|Independent checks|Split a task when specialization or isolation justifies the coordination overhead.
+Handoff token cost|2k-token brief|Send to 4 workers|8k input tokens|Each recipient processes its own copy. Trim irrelevant context before distributing it.
+Context isolation|Private record|Select fields|Worker sees ID|Give each worker only the information needed for its assigned task.
+Orchestrator–worker|Broad question|Assign subquestions|Synthesize findings|A coordinator breaks down the goal and combines results from specialized workers.
+Reviewer agents|Draft + evidence|Independent review|Flag weak claim|Give a reviewer explicit criteria and access to the source material.
+Manager pattern|Manager owns task|Consult specialist|Manager replies|The manager keeps control of the conversation while specialists return intermediate results.
+Handoff pattern|Triage agent|Transfer control|Billing replies|The receiving agent takes over the next turn with a scoped task summary.
+Parallel fan-out|One question|Ask A, B and C|Three reports|Send independent parts of the task to multiple workers at once.
+Merging parallel work|Three reports|Group by source|Unified answer|Deduplicate repeated evidence and surface disagreements before writing the conclusion.
+Reducers|[A] and [B]|Concatenate lists|[A, B]|A reducer defines how updates to a shared field combine instead of overwriting one another.
+Conflict-safe merges|Two edits to v1|Check version|Review stale edit|Reject a write based on an outdated version so it cannot silently erase newer work.
+Team failure modes|A delegates to B|B returns to A|Handoff loop|Unclear ownership can cause endless transfers. Assign one accountable owner and limit hops.
+Handoff guardrails|Read-only task|Transfer constraints|Still read-only|Enforce permissions at the receiving boundary so delegation cannot expand authority.
+Safe resumption|Worker restarts|Read completion log|Skip finished job|Reconcile durable task IDs with external results before repeating an action.
+System measurement|Single vs team|Same test tasks|Quality, time, cost|Compare verified outcomes and total expense across the whole team, including coordination.
+#Model Context Protocol
+MCP and N × M|3 apps × 4 services|Shared protocol|3 + 4 adapters|In an idealized integration map, a common interface replaces twelve bespoke pairings with seven implementations.
+Host, client & server|Host application|MCP client|Service server|The host manages clients. Each client communicates with a server exposing capabilities.
+MCP tools|tools/list|tools/call|Action result|Discover a callable operation and its input schema before requesting execution.
+Resources|Document URI|resources/read|Document content|Resources expose addressable information that an application can bring into context.
+Prompts|Select template|Supply arguments|Ready messages|A server can provide reusable prompt templates for a user to invoke.
+stdio transport|Local client|Standard streams|Server process|A client can launch a subprocess and exchange protocol messages over standard input and output.
+Streamable HTTP|Client request|HTTP endpoint|JSON or SSE|This transport supports HTTP responses and optional event streams for server messages.
+OAuth & token checks|Access token|Validate audience|Check scope|The service checks that the credential is valid for this resource and permits the requested operation.
+Building an MCP server|Define lookup|Register handler|Advertise tool|Connect a typed tool description to a function that checks access and returns structured results.
+MCP client in an agent|Discover tools|Approve selected call|Return result|The host translates discovered capabilities into model choices and mediates execution.
+Tenant scoping|Caller from A|Filter by identity|Only A’s records|Derive tenant context from authenticated identity and enforce it on each resource access.
+Intent-shaped tools|User needs status|order_status(7)|Shipped|A tool named for the user’s goal can expose a narrower operation than a generic database interface.
+Remote MCP servers|Host|Authenticated HTTPS|Remote service|A network service introduces a trust boundary. Control which data may leave the host.
+Versioning & publishing|Schema v1|Test compatibility|Release v2|Document changes to arguments and results so clients can migrate before old contracts disappear.
+Tool poisoning|Changed description|Review metadata|Quarantine change|Treat tool descriptions as untrusted input. Review unexpected instructions before enabling a tool.
+#Evals, tracing & guardrails
+Golden datasets|Known cases|Expected outcomes|Regression suite|Curate representative questions and reviewed answers to compare revisions consistently.
+LLM as judge|Answer + rubric|Model grades|Score with reasons|A model can rate open-ended answers against explicit criteria. Audit its decisions for bias.
+Judge calibration|Human labels|Compare model ratings|Inspect mismatches|Use disagreements to refine the rubric and verify changes on held-out examples.
+Agent metrics|100 tasks|82 verified|82% success|Track outcome quality alongside cost, latency and policy violations so tradeoffs remain visible.
+Evals in CI|New commit|Run fixed tests|Flag regression|Automated evaluation can block a change when quality drops below an agreed threshold.
+OpenTelemetry traces|One request|Linked spans|Timing breakdown|A trace groups timed operations such as retrieval and generation under a common identifier.
+Arize Phoenix|Agent traces|Inspect slow span|Find bottleneck|Phoenix helps inspect recorded model and tool operations to investigate a problematic run.
+Prompt injection|User instruction|Check action policy|Deny forbidden call|A request can conflict with application rules. Enforce permissions outside model-generated text.
+Indirect injection|Retrieved page|Separate data from orders|Ignore embedded demand|External documents may contain misleading instructions. Reading a page grants it no authority.
+Lethal trifecta|Private data|Untrusted content|Outbound channel|Combining all three creates a disclosure risk. Remove an unnecessary capability or isolate it.
+Tool composition risk|Read records|Combine with sending|Disclosure risk|Review allowed sequences of actions because two individually useful tools can jointly expose data.
+Least privilege|Summary task|Grant read access|Writes unavailable|Give each component the minimum permissions required for its current job.
+Sandboxing & egress|Isolated process|Network allowlist|Blocked destination|Limit filesystem access and outbound connections separately to contain unintended effects.
+Dual-LLM pattern|Isolated reader|Validated fields|Privileged planner|Keep untrusted text away from the component holding tools. Validate the limited data passed between them.
+Red teaming|Authorized test cases|Observe failures|Add regression tests|Use controlled adversarial scenarios to find guardrail gaps and verify repairs with repeatable tests.
