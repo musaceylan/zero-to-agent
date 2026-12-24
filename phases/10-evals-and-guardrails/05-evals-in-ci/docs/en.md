@@ -34,3 +34,7 @@ pass
 Lower the current score. What should block a merge?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[Reject an unsupported answer](../../../../projects/release-gate/) includes a diagram, a worked scenario and interview questions.

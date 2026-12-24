@@ -2,7 +2,7 @@
 
 Handle tool requests and bound API costs.
 
-[All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
+[Project and interview questions](../../projects/tool-router/) · [All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
 
 | # | Lesson | Code | Demo |
 |---|---|---|---|

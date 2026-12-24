@@ -34,3 +34,7 @@ python3 phases/02-llm-internals/11-temperature/code/main.py
 Try temperature 2. Which token gains probability? Why subtract the maximum?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[From logits to sampled words](../../../../projects/sampler/) includes a diagram, a worked scenario and interview questions.

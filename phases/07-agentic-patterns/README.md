@@ -2,7 +2,7 @@
 
 Schedule tasks and enforce review gates.
 
-[All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
+[Project and interview questions](../../projects/work-plan/) · [All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
 
 | # | Lesson | Code | Demo |
 |---|---|---|---|

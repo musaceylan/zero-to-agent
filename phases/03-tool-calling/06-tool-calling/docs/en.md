@@ -34,3 +34,7 @@ open
 Replace lookup with delete. Where should authorization happen?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[A typed boundary for model proposals](../../../../projects/tool-router/) includes a diagram, a worked scenario and interview questions.

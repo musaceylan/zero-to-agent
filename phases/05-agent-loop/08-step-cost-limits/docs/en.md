@@ -35,3 +35,7 @@ python3 phases/05-agent-loop/08-step-cost-limits/code/main.py
 Raise the budget to 20. Which limit binds now?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[A loop with an explicit stopping rule](../../../../projects/investigator/) includes a diagram, a worked scenario and interview questions.

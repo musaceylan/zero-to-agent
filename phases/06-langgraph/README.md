@@ -2,7 +2,7 @@
 
 Model state changes and replay safely.
 
-[All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
+[Project and interview questions](../../projects/checkpoint/) · [All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
 
 | # | Lesson | Code | Demo |
 |---|---|---|---|

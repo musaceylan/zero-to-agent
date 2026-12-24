@@ -35,3 +35,7 @@ python3 phases/07-agentic-patterns/08-dag-execution/code/main.py
 Make B depend on A. How many execution waves remain?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[Predict the critical path](../../../../projects/work-plan/) includes a diagram, a worked scenario and interview questions.

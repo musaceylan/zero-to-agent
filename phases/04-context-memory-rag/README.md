@@ -2,7 +2,7 @@
 
 Find the passage that supports an answer.
 
-[All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
+[Project and interview questions](../../projects/incident-review/) · [All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
 
 | # | Lesson | Code | Demo |
 |---|---|---|---|

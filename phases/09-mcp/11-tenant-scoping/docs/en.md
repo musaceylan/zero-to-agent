@@ -34,3 +34,7 @@ open
 Request tenant B's ticket as A. Why derive tenant identity outside model input?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[Expose a narrow lookup tool](../../../../projects/ticket-mcp/) includes a diagram, a worked scenario and interview questions.

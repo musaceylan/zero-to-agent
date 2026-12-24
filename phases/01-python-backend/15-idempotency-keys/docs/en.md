@@ -35,3 +35,7 @@ ticket 1
 Use a fresh key for the second call. How many tickets are now created?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[One ticket despite retries](../../../../projects/ticket-inbox/) includes a diagram, a worked scenario and interview questions.

@@ -35,3 +35,7 @@ abstain
 Increase k. When does the system have enough evidence?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[When the best match is the wrong evidence](../../../../projects/incident-review/) includes a diagram, a worked scenario and interview questions.

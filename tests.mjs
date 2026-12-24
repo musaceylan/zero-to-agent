@@ -20,3 +20,21 @@ test('independent calls can overlap without changing token usage',()=>{
  assert.equal(b.complete,true)
  assert.equal(schedule(true,true).complete,false)
 })
+
+import {experiment, controls} from './experiments.mjs'
+test('all phase sliders stay inside the displayed scale',()=>{
+ assert.equal(controls.length,10)
+ controls.forEach(([,low,high,,step],i)=>{
+  for(let x=low;x<=high;x+=step){
+   const [max,bars,caption]=experiment(i,x)
+   assert.ok(caption && bars.every(([,n])=>n>=0 && n<=max))
+  }
+ })
+})
+test('budget, scheduling and abstention boundaries',()=>{
+ assert.match(experiment(4,4)[2],/Stop/)
+ assert.match(experiment(4,5)[2],/4\.3/)
+ assert.equal(experiment(6,4)[1][1][1],5)
+ assert.equal(experiment(7,2)[1][0][1],6)
+ assert.match(experiment(9,1)[2],/Block/)
+})

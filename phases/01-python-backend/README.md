@@ -2,7 +2,7 @@
 
 Validate a ticket and handle duplicate requests.
 
-[All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
+[Project and interview questions](../../projects/ticket-inbox/) · [All phases](../../README.md) · [Run the exercises](../../CONTRIBUTING.md)
 
 | # | Lesson | Code | Demo |
 |---|---|---|---|

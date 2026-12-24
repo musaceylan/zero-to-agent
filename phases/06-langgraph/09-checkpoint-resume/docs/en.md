@@ -34,3 +34,7 @@ python3 phases/06-langgraph/09-checkpoint-resume/code/main.py
 Set next_step to zero. Which operations repeat?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[Recover a paused workflow](../../../../projects/checkpoint/) includes a diagram, a worked scenario and interview questions.

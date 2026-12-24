@@ -17,6 +17,8 @@ print(f"{len(examples)} examples matched the documented results.")
 
 
 for page in Path(".").rglob("*.md"):
+    if any(part.startswith(".") for part in page.parts):
+        continue
     for href in re.findall(r"\]\(([^)]+)\)", page.read_text()):
         if not href.startswith(("https://", "http://", "#")):
             assert (page.parent / href).exists(), (page, href)

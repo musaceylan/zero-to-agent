@@ -34,3 +34,7 @@ python3 phases/08-multi-agent/08-parallel-fan-out/code/main.py
 Reduce max_workers to one. Does the order of returned values change?
 
 Record your prediction, the observed change and one limitation of the example.
+
+## Technical guide
+
+[Parallel work with incomplete evidence](../../../../projects/worker-pool/) includes a diagram, a worked scenario and interview questions.

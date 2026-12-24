@@ -9,9 +9,10 @@
 LAB_HERE
 <main id="guide"><aside><select id=chapter aria-label="Chapter"></select><details open id=drawer><summary>Browse & search concepts</summary><input type=search id=query placeholder="Search all 150 concepts" aria-label="Search all concepts"><nav></nav></details></aside>
 <article><small id=label></small><h1 aria-live=polite></h1>
-<section><div class=row><small>Worked example</small><button id=practice>Practice mode</button></div><div id=flow></div></section>
+<section><div class=row><small>Worked example</small><button id=animate>Play steps</button><button id=practice>Practice mode</button></div><div id=flow></div></section>
 <p id=explain></p>
 <div class="row" style="margin:16px 0"><a id="lessonLink">Study this lesson ↗</a><a id="pythonLink">View Python example ↗</a></div>
+STUDY_HTML
 <footer><button id=prev>← Back</button><button id=done>Mark reviewed</button><button id=next>Next →</button></footer>
 <a href="https://www.instagram.com/reel/DhURBpsv2e-/">Roadmap by @datasciencebrain ↗</a></article></main>
 <script>
@@ -24,6 +25,7 @@ function adapt(){$('#drawer').open=!mobile.matches}
 mobile.onchange=adapt
 adapt()
 let reviewed=new Set(), index=0, quiz=false, hidden=false
+STUDY_JS
 try{reviewed=new Set(JSON.parse(localStorage.agentAtlasV1||'[]'))}catch{}
 chapters.forEach(([name],i)=>$('#chapter').add(new Option(String(i+1).padStart(2,'0')+'  '+name,i)))
 function list(){
@@ -73,6 +75,7 @@ function render(){
  $('#done').setAttribute('aria-pressed',reviewed.has(index))
  $('#prev').disabled=!index
  $('#next').disabled=index===149
+ updateStudy()
  list()
 }
 $('#practice').onclick=()=>{quiz=!quiz;hidden=quiz;render()}
