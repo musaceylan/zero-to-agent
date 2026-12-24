@@ -1,92 +1,124 @@
+[![Zero to Agent — AI engineering in 150 lessons and 10 Python projects](assets/zero-to-agent.svg)](https://musaceylan.github.io/zero-to-agent/)
+
 <div align="center">
 
-# Zero to Agent
+**Watch an AI agent work, change its inputs, then build it in Python.**
 
-**Learn how AI agents work by tracing one support request from Python to production checks.**
+[**Open the course →**](https://musaceylan.github.io/zero-to-agent/) · [First lesson](https://musaceylan.github.io/zero-to-agent/#1) · [All projects](projects/)
 
-[Interactive labs](https://musaceylan.github.io/zero-to-agent/) · [First lesson](phases/01-python-backend/01-python/docs/en.md) · [Incident review project](projects/incident-review/) · [Contribute](CONTRIBUTING.md)
-
-**10 phases · 150 visual lessons · 150 runnable Python exercises · 10 projects**
-
-[![Parallel agents investigating a fictional Bluetooth incident](preview.png)](https://musaceylan.github.io/zero-to-agent/)
+Free in your browser. No setup or API key required.
 
 </div>
 
-## Start with a question
+## Can three workers make an agent three times faster?
 
-A Bluetooth connection drops after a software update. The best search result repeats the complaint. The second result explains the fix. What should the agent do if it sees only the first?
+A driver reports that Bluetooth keeps dropping after an update. Your agent needs to read a ticket, check the release notes, and inspect the logs. The three reads can overlap. The final review has to wait.
 
-Try the **Retrieval** lab in the [browser](https://musaceylan.github.io/zero-to-agent/). Advance to scene four and move the passage limit from one to two. Then reproduce the change in Python.
+[![Simulated timeline. One worker takes 10 seconds. Three workers finish the reads in 4 seconds, then spend 1 second on review.](assets/worker-timeline.svg)](https://musaceylan.github.io/zero-to-agent/#113)
+
+In this simulation, three workers cut the wait from **10 seconds to 5**. The longest read still takes four seconds, and review adds one more.
+
+**What happens with two workers?** [Try lesson 113](https://musaceylan.github.io/zero-to-agent/#113) and move **Worker slots** to 2.
+
+<details>
+<summary>Check your prediction</summary>
+
+**6 seconds.** The ticket and release notes start together. At second 3, the ticket worker picks up the logs. The release notes finish at second 4, the logs at second 5, and review at second 6.
+
+Now try the [worker pool project](projects/worker-pool/) with `--timeout`. If the release notes never arrive, should the agent still recommend a fix?
+
+</details>
+
+## Pick your starting point
+
+| If you want to… | Try this |
+| --- | --- |
+| Learn the basics | [Filter your first support tickets in Python](phases/01-python-backend/01-python/docs/en.md) |
+| Understand how an LLM picks a word | [Change the temperature and watch the probabilities shift](https://musaceylan.github.io/zero-to-agent/#26) |
+| Debug a retrieval system | [Discover why the best search result can miss the fix](https://musaceylan.github.io/zero-to-agent/#60) |
+| Practice a system design interview | [Explain when to split one agent into several](https://musaceylan.github.io/zero-to-agent/#106) and open **Interview** |
+| Connect a real SDK | [Run LangGraph, MCP, OpenAI, Anthropic, or Ollama](integrations/) |
+
+<details>
+<summary>Preview the interactive labs</summary>
+
+[![Worker timelines, scene controls, and a simulated release timeout in the orchestration lab](preview.png)](https://musaceylan.github.io/zero-to-agent/)
+
+The three guided labs cover **sampling**, **retrieval**, and **orchestration**. Step through a scene, change a parameter, or simulate a timeout. The examples use fictional data.
+
+</details>
+
+## Ten phases, ten projects
+
+Each phase has **15 visual lessons**, a parameter experiment, and two interview questions. Every lesson includes a standalone Python example. Use **Practice mode** to predict the outcome of a diagram. Open **Python** to read the code and reveal its recorded output.
+
+| Phase | Study | Build |
+| :---: | --- | --- |
+| 01 | [Python & backend](phases/01-python-backend/) | [A ticket inbox that handles retries](projects/ticket-inbox/) |
+| 02 | [LLM internals](phases/02-llm-internals/) | [A token sampler with temperature, top-k, and top-p](projects/sampler/) |
+| 03 | [APIs & tool calling](phases/03-tool-calling/) | [A router that validates model requests](projects/tool-router/) |
+| 04 | [Context, memory & RAG](phases/04-context-memory-rag/) | [An incident reviewer that checks its sources](projects/incident-review/) |
+| 05 | [The agent loop](phases/05-agent-loop/) | [An investigator with a spending limit](projects/investigator/) |
+| 06 | [LangGraph & state](phases/06-langgraph/) | [A workflow that pauses for approval](projects/checkpoint/) |
+| 07 | [Agentic patterns](phases/07-agentic-patterns/) | [A scheduler that finds the critical path](projects/work-plan/) |
+| 08 | [Multi-agent systems](phases/08-multi-agent/) | [A worker pool that handles timeouts](projects/worker-pool/) |
+| 09 | [Model Context Protocol](phases/09-mcp/) | [An MCP server for ticket lookup](projects/ticket-mcp/) |
+| 10 | [Evals, tracing & guardrails](phases/10-evals-and-guardrails/) | [A release check that catches unsupported answers](projects/release-gate/) |
+
+## Run the investigation locally
+
+The core exercises and projects use **Python 3.10+** and the standard library. Run these commands to reproduce the timeline above.
 
 ```sh
 git clone https://github.com/musaceylan/zero-to-agent.git
 cd zero-to-agent
-python3 projects/incident-review/review.py -k 1
-python3 projects/incident-review/review.py -k 2
+python3 projects/work-plan/main.py
 ```
 
-The first run gets one of three decisions right. The second gets all three. [Inspect the scoring rule and test cases](projects/incident-review/). These results describe a tiny fictional dataset.
-
-## Learn by doing
-
-[Explore all ten projects](projects/) · [Run real SDKs](integrations/) · [Study with an AI tutor](skills/)
-
-Open [lesson 113](https://musaceylan.github.io/zero-to-agent/#113) to investigate a multi-agent system. Play the three steps, then try three different ways to study it.
-
-| Mode | Try this |
-| --- | --- |
-| Experiment | Change worker slots from one to three. Explain why wall time falls while total worker time stays constant. |
-| Python | Inspect the runnable program, predict its output and reveal the recorded result. |
-| Interview | Answer a system design question, then compare your reasoning with the sample answer. |
-
-Every lesson has a step animation and its own Python example. Each phase shares a parameter experiment, two interview questions and a technical guide with an architecture diagram. Three longer interactive labs cover sampling, retrieval and orchestration.
-
-## Choose a path
-
-| Goal | Start here | Finish by |
-| --- | --- | --- |
-| Learn Python for agents | [Phase 01](phases/01-python-backend/) | Making a repeated request safe |
-| Understand language models | [Phase 02](phases/02-llm-internals/) | Changing a probability distribution |
-| Build a retrieval workflow | [Phase 04](phases/04-context-memory-rag/) | [Testing missing evidence](projects/incident-review/) |
-| Coordinate agents | [Phase 05](phases/05-agent-loop/) | [Comparing worker strategies](phases/08-multi-agent/) |
-| Review an agent before release | [Phase 09](phases/09-mcp/) | [Checking failure cases](phases/10-evals-and-guardrails/) |
-
-## Curriculum
-
-Each phase links to 15 lessons. Pick a lesson, predict the result, run its example, then change one input. The visual guide includes search, practice mode and local progress tracking.
-
-| Phase | Lessons | What you will practice | Project |
-| --- | --- | --- | --- |
-| 01 | [Python & backend](phases/01-python-backend/) | Validate a ticket and handle duplicate requests | [One ticket despite retries](projects/ticket-inbox/) |
-| 02 | [How language models work](phases/02-llm-internals/) | Calculate how model scores become probabilities | [From logits to sampled words](projects/sampler/) |
-| 03 | [LLM APIs & tool calling](phases/03-tool-calling/) | Handle tool requests and bound API costs | [A typed boundary for model proposals](projects/tool-router/) |
-| 04 | [Context, memory & RAG](phases/04-context-memory-rag/) | Find the passage that supports an answer | [When the best match is the wrong evidence](projects/incident-review/) |
-| 05 | [The agent loop](phases/05-agent-loop/) | Stop a loop when evidence runs out | [A loop with an explicit stopping rule](projects/investigator/) |
-| 06 | [LangGraph](phases/06-langgraph/) | Model state changes and replay safely | [Recover a paused workflow](projects/checkpoint/) |
-| 07 | [Agentic patterns](phases/07-agentic-patterns/) | Schedule tasks and enforce review gates | [Predict the critical path](projects/work-plan/) |
-| 08 | [Multi-agent systems](phases/08-multi-agent/) | Delegate work and reconcile evidence | [Parallel work with incomplete evidence](projects/worker-pool/) |
-| 09 | [Model Context Protocol](phases/09-mcp/) | Separate capabilities from permissions | [Expose a narrow lookup tool](projects/ticket-mcp/) |
-| 10 | [Evals, tracing & guardrails](phases/10-evals-and-guardrails/) | Measure failures and enforce boundaries | [Reject an unsupported answer](projects/release-gate/) |
-
-## Run and verify
-
-Python 3.10+ is enough for the course examples and project. The short framework exercises use offline models. The [optional integration track](integrations/) uses LangGraph, MCP, OpenAI, Anthropic and Ollama SDKs. Provider requests require a separate explicit live command. The HTML guide also runs offline by opening index.html.
+Look for the review finishing at second **5** and a serial time of **10**. Then slow down the release lookup and simulate a missing source.
 
 ```sh
-python3 phases/01-python-backend/01-python/code/main.py
+python3 projects/work-plan/main.py --release-time 8
+python3 projects/worker-pool/main.py --timeout
+```
+
+The first command changes **when** the investigation finishes. The second changes **what the agent can responsibly say**. It keeps the other findings and returns `abstain`.
+
+To study offline, open [index.html](index.html) from your local copy. The short exercises simulate external services. The [optional SDK examples](integrations/) include a local LangGraph workflow, an MCP client and server, and model calls that require an explicit `--live` flag.
+
+## Study with an assistant
+
+Give a coding assistant access to your checkout and try this prompt.
+
+> Follow skills/agent-tutor/SKILL.md and teach me lesson 113. Let me predict the output before you explain it. Then ask what changes if a worker times out.
+
+[Guided tutor](skills/agent-tutor/SKILL.md) · [Mock interviewer](skills/agent-interview/SKILL.md) · [How to use both](skills/)
+
+## Contribute
+
+Found a confusing example? [Open an issue](https://github.com/musaceylan/zero-to-agent/issues/new) with the lesson number, what you expected, and what happened. To improve a lesson, start with its `docs/en.md` and `code/main.py` files.
+
+<details>
+<summary>Run the course checks</summary>
+
+```sh
 python3 scripts/check.py
 python3 -B scripts/test_projects.py
 python3 -B projects/incident-review/test_review.py
 ```
 
-Each lesson directory contains a guide in `docs/en.md` and a standalone program in `code/main.py`. See [the contributor guide](CONTRIBUTING.md) for browser checks and build instructions.
+See the [contributor guide](CONTRIBUTING.md) for browser tests and build instructions.
 
-## Credits and further reading
+</details>
 
-[AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) inspired the phase layout and code-first learning paths. [AI Atlas](https://aiatlas.codefirsttech.ai/) inspired the interactive scenes.
-The sequence follows [the Instagram roadmap by @datasciencebrain](https://www.instagram.com/reel/DhURBpsv2e-/). Titles are adapted and examples are original. Idempotency appears twice for HTTP retries and graph replay. Diagrams are conceptual examples. Numbers are illustrative.
+<details>
+<summary>Credits and further reading</summary>
+
+The course sequence follows [@datasciencebrain’s roadmap](https://www.instagram.com/reel/DhURBpsv2e-/). [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) inspired the phase structure, and [AI Atlas](https://aiatlas.codefirsttech.ai/) inspired the interactive scenes. The exercises are original.
 
 - [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
 - [Model Context Protocol architecture](https://modelcontextprotocol.io/docs/learn/architecture)
-- [Agent evaluation](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+- [Evaluating AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+
+</details>

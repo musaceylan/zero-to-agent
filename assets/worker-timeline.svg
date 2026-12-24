@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 314" width="1000" height="314" role="img" aria-labelledby="title desc">
+  <title id="title">One worker versus three workers</title>
+  <desc id="desc">A ticket takes 3 seconds to read, release notes take 4, and logs take 2. Review takes another second. With one worker, the tasks finish at 10 seconds. With three, review starts after the longest read and finishes at 5 seconds.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #173447; font-size: 21px }
+    .label { font-weight: bold; font-size: 24px }
+    .end { font-weight: bold; font-size: 25px }
+    .tick { fill: #526978; font-size: 19px }
+    .ticket { fill: #95e5c8 }
+    .notes { fill: #a7c8f6 }
+    .logs { fill: #fed89c }
+    .review { fill: #cfbcff }
+    .bar { transform-box: fill-box; transform-origin: left; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar { animation: enter .65s ease-out both; }
+      @keyframes enter { from { transform:scaleX(.05) } to { transform:scaleX(1) } }
+    }
+  </style>
+  <rect x="1" y="1" width="998" height="312" rx="19" fill="#f5f8fa" stroke="#d5e2e8"/>
+  <g transform="translate(36 34)">
+    <rect width="17" height="17" rx="4" y="-14" class="ticket"/><text x="26">Ticket · 3 s</text>
+    <rect width="17" height="17" rx="4" y="-14" x="210" class="notes"/><text x="236">Release notes · 4 s</text>
+    <rect width="17" height="17" rx="4" y="-14" x="507" class="logs"/><text x="533">Logs · 2 s</text>
+    <rect width="17" height="17" rx="4" y="-14" x="715" class="review"/><text x="741">Review · 1 s</text>
+  </g>
+  <path d="M32 56H968 M32 139H968" stroke="#d3dfe8"/>
+  <path d="M190 68V267M260 68V267M330 68V267M400 68V267M470 68V267M540 68V267M610 68V267M680 68V267M750 68V267M820 68V267M890 68V267" stroke="#c2d2db" stroke-dasharray="4 5"/>
+  <text x="35" y="106" class="label">1 worker</text>
+  <text x="35" y="216" class="label">3 workers</text>
+  <rect class="ticket bar" x="190" y="79" width="208" height="38" rx="6"/>
+  <rect class="notes bar" x="400" y="79" width="278" height="38" rx="6"/>
+  <rect class="logs bar" x="680" y="79" width="138" height="38" rx="6"/>
+  <rect class="review bar" x="820" y="79" width="70" height="38" rx="6"/>
+  <text x="904" y="106" class="end">10 s</text>
+  <rect class="ticket bar" x="190" y="154" width="210" height="30" rx="5"/>
+  <rect class="notes bar" x="190" y="191" width="278" height="30" rx="5"/>
+  <rect class="logs bar" x="190" y="228" width="140" height="30" rx="5"/>
+  <rect class="review bar" x="470" y="191" width="70" height="30" rx="5"/>
+  <text x="554" y="215" class="end">5 s</text>
+  <path d="M470 158V254" stroke="#536982" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <g text-anchor="middle">
+    <text class="tick" x="190" y="292">0</text>
+    <text class="tick" x="330" y="292">2 s</text>
+    <text class="tick" x="470" y="292">4 s</text>
+    <text class="tick" x="610" y="292">6 s</text>
+    <text class="tick" x="750" y="292">8 s</text>
+    <text class="tick" x="890" y="292">10 s</text>
+  </g>
+</svg>

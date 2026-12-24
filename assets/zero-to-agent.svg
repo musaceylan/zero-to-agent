@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 300" width="1120" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Zero to Agent</title>
+  <desc id="desc">A visual course in AI engineering. 150 lessons, 10 projects, Python. A layered processor connects to a network of nodes.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".25">
+      <stop stop-color="#091624"/><stop offset="1" stop-color="#142e47"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#45f8cd" stop-opacity=".68"/><stop offset=".5" stop-color="#1e8f9f" stop-opacity=".65"/><stop offset="1" stop-color="#216386" stop-opacity=".88"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#27677b"/><stop offset=".5" stop-color="#67ebc7"/><stop offset=".501" stop-color="#2aa896"/><stop offset="1" stop-color="#146877"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#00e1c4" stop-opacity=".26"/><stop offset="1" stop-color="#01788b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#99bcd5" opacity=".27"/>
+    </pattern>
+    <pattern id="mesh" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8 16 0 32 8 16 16Z" fill="none" stroke="#cdfdf7" stroke-width=".65" opacity=".33"/>
+    </pattern>
+    <path id="chip" d="M-106 6Q-118 0-106-6L-12-53Q0-59 12-53L106-6Q118 0 106 6L12 53Q0 59-12 53Z"/>
+    <g id="layer">
+      <path d="M-112 0V10Q-112 13-106 16L-12 63Q0 69 12 63L106 16Q112 13 112 10V0L0 50Z" fill="url(#edge)"/>
+      <use xlink:href="#chip" fill="url(#glass)" stroke="#9effea" stroke-width="1.7"/>
+      <use xlink:href="#chip" fill="url(#mesh)"/>
+    </g>
+    <g id="node">
+      <circle r="11" fill="#142f45" stroke="#5cc5bf" stroke-width="1.5"/>
+      <circle r="4.5" fill="#92ffde"/>
+    </g>
+  </defs>
+  <rect width="1120" height="300" rx="23" fill="url(#night)"/>
+  <rect x="596" y="10" width="514" height="280" fill="url(#dots)"/>
+  <ellipse cx="854" cy="155" rx="264" ry="196" fill="url(#halo)"/>
+  <g transform="translate(856 140)">
+    <g fill="none" stroke="#478997" stroke-width="1.5">
+      <path d="M-75-53-164-98H-218M-81 0-177-48H-256M-94 31-180 74H-244M-41 62-174 128"/>
+      <path d="M75-53 164-98H218M81 0 177-48H247M94 31 180 74H233M41 62 180 132"/>
+      <path d="M-156 0 0-78 156 0 0 78Z M-156 55 0-23 156 55 0 133Z" stroke-dasharray="4 6" opacity=".7"/>
+    </g>
+    <g fill="none" stroke="#87f7d7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="4 186">
+      <path d="M-256-48H-177L-81 0M94 31 180 74H233M-244 74H-180L-94 31M75-53 164-98H218"/>
+      <animate attributeName="stroke-dashoffset" values="0;-190" dur="3s" repeatCount="1"/>
+    </g>
+    <use xlink:href="#node" x="-218" y="-98"/><use xlink:href="#node" x="-180" y="74"/>
+    <use xlink:href="#node" x="177" y="-48"/><use xlink:href="#node" x="180" y="74"/>
+    <g fill="#ffd18b"><circle cx="-177" cy="-48" r="5"/><circle cx="218" cy="-98" r="5"/><circle cx="135" cy="109" r="5"/><circle cx="-136" cy="109" r="5"/></g>
+    <use xlink:href="#layer" y="56" opacity=".52"/>
+    <use xlink:href="#layer" y="6" opacity=".8"/>
+    <use xlink:href="#layer" y="-44"/>
+    <path d="M-47-44 0-67 47-44 0-21Z" stroke="#afffea" stroke-width="3" fill="#103844"/>
+    <path d="M-23-44 0-56 23-44 0-32Z" fill="#b6ffe8"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M55 70h27m-27 7h19m-19 7h11" stroke="#86f2ca" stroke-width="3" stroke-linecap="round"/>
+    <text x="99" y="84" font-size="18" font-weight="700" letter-spacing="3.6" fill="#a8c4d5">AI ENGINEERING</text>
+    <text x="49" y="175" font-size="86" font-weight="700" letter-spacing="-4" fill="#f2f9fe">Zero to <tspan fill="#8ff0ce">Agent</tspan></text>
+    <text x="55" y="234" font-size="26" fill="#d1e0ea">150 lessons  ·  10 projects  ·  Python</text>
+  </g>
+</svg>
